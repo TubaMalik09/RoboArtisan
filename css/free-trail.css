@@ -1,0 +1,312 @@
+/*
+ * Free Trial Page Specific Styles
+ *
+ * This CSS is intended for the 'free-trail.html' page.
+ * It assumes global variables (like --primary-color, --box-shadow, etc.)
+ * are defined in your main style.css.
+ */
+
+/*
+  New Full Page Background Video and Overlay Styles
+*/
+.full-page-background-video {
+    position: fixed; /* Keep the video fixed in the viewport */
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2; /* Place it behind everything else */
+    background-size: cover;
+    overflow: hidden; /* Ensure no scrollbars from video */
+}
+
+.video-overlay-page {
+    position: fixed; /* Covers the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent black overlay for text readability */
+    z-index: -1; /* Above the video, but behind your content */
+}
+
+.page-content-wrapper {
+    position: relative; /* Crucial: Allows content to sit above the fixed video/overlay */
+    z-index: 1; /* Brings your content forward */
+    background-color: transparent; /* Ensure this wrapper doesn't block the video */
+}
+
+
+/* Hero Section Specifics (Modified for video background) */
+.free-trial-hero {
+    /* Removed specific background-image or background-color here as it's now handled by the full-page video */
+    color: var(--white-color); /* Ensure text is white for contrast */
+    padding: 80px 0;
+    text-align: center;
+    position: relative; /* For z-index of its content */
+    overflow: hidden;
+    min-height: 70vh; /* Maintain a good height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-bottom: 5px solid var(--primary-color);
+    /* The ::before pseudo-element is no longer needed here as a global overlay is used */
+}
+
+/* Add a subtle background to content within sections for better readability over busy video */
+.free-trial-hero-content {
+    background-color: rgba(0, 0, 0, 0.4); /* Slight transparent dark background for readability */
+    padding: 30px;
+    border-radius: var(--border-radius);
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2; /* Ensure content is above any potential section-specific elements */
+}
+
+.free-trial-hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Adds depth to text */
+}
+
+.free-trial-hero p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Free Trial Form Section (Modified for video background) */
+.trial-form-section {
+    padding: 60px 0;
+    /* Removed fixed background-color here */
+}
+
+.trial-form-container {
+    background-color: rgba(16, 15, 15, 0.9); /* Slightly transparent white for the form */
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.trial-form-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--heading-color);
+    font-size: 2em;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color var(--transition-speed);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.form-group .checkbox-group {
+    display: flex;
+    align-items: center;
+}
+
+.form-group .checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.trial-form-container button {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform 0.2s ease;
+}
+
+.trial-form-container button.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+}
+
+.trial-form-container button.btn-primary:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+}
+
+/* Trial Benefits Section (Modified for video background) */
+.trial-benefits {
+    padding: 60px 0;
+    /* Removed fixed background-color here */
+}
+
+.trial-benefits h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--heading-color);
+    font-size: 2.5em;
+    position: relative;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4); /* Add shadow for readability */
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    background-color: rgba(12, 11, 11, 0.9); /* Slightly transparent white for the cards */
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: transform var(--transition-speed);
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-card .icon {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: var(--heading-color);
+}
+
+.benefit-card p {
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+
+@media (max-width: 768px) {
+    .free-trial-hero h1 {
+        font-size: 2.5em;
+    }
+
+    .free-trial-hero p {
+        font-size: 1em;
+    }
+
+    .free-trial-hero-content {
+        padding: 25px; /* Adjust padding for hero content on smaller screens */
+    }
+
+    .trial-form-container {
+        padding: 30px;
+    }
+
+    .trial-benefits h2 {
+        font-size: 2em;
+    }
+
+    .benefit-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .free-trial-hero {
+        padding: 60px 0;
+    }
+
+    .free-trial-hero h1 {
+        font-size: 1.8em;
+    }
+
+    .free-trial-hero p {
+        font-size: 0.9em;
+        margin-bottom: 30px;
+    }
+
+    .free-trial-hero-content {
+        padding: 20px; /* Further adjust padding for hero content on very small screens */
+    }
+
+    .trial-form-container {
+        padding: 20px;
+    }
+
+    .trial-form-container h2 {
+        font-size: 1.6em;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"],
+    .form-group select,
+    .trial-form-container button {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+
+    .trial-benefits {
+        padding: 40px 0;
+    }
+
+    .trial-benefits h2 {
+        font-size: 1.8em;
+    }
+
+    .benefits-grid {
+        gap: 20px;
+    }
+
+    .benefit-card {
+        padding: 20px;
+    }
+
+    .benefit-card .icon {
+        font-size: 2.5em;
+        margin-bottom: 15px;
+    }
+
+    .benefit-card h3 {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+    }
+
+    .benefit-card p {
+        font-size: 0.9em;
+    }
+}

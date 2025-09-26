@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Artisan | Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a id="log-link" href="index.html">
+                <i class="fas fa-robot"></i>
+                <span>Robo-Artisan</span>
+                </a>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" id="navLinks"> <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="design-studio.html">Design Studio</a></li>
+                <li class="dropdown">
+                    <a href="categories.html" class="dropbtn">Categories <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="industrial-robot.html">Industrial Robots</a>
+                        <a href="services.html">Service Robots</a>
+                        <a href="explortion.html">Exploration Robots</a>
+                        <a href="medical.html">Medical Robots</a>
+                    </div>
+                </li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="user-menu">
+               <span class="user-welcome" id="userWelcome"></span>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <h1 class="gallery-title">Robo-Artisan Gallery</h1>
+        
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All Robots</button>
+            <button class="filter-btn" data-filter="industrial">Industrial</button>
+            <button class="filter-btn" data-filter="service">Service</button>
+            <button class="filter-btn" data-filter="exploration">Exploration</button>
+            <button class="filter-btn" data-filter="medical">Medical</button>
+        </div>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be populated by JavaScript -->
+        </div>
+    </div>
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Robo-Artisan</h3>
+                <p>Creating the future of robotics with precision, reliability, and innovation. Our robots are designed to excel in various industries and applications.</p>
+                <div class="social-links">
+                        <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pk.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                  
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    
+                </ul>
+            </div>
+            <div class="footer-section">
+    <h3>Contact Us</h3>
+    <p>Email: <a href="mailto:info@robo-artisan.com">info@robo-artisan.com</a></p>
+    <p>Phone: <a href="tel:+2345559876543">+234 (555) 987-6543</a></p>
+    <p>Address: 32A, Lagos-Abeokuta Express Way, by Ile Epo Bus Stop, Abule Egba, Lagos, Nigeria</p>
+</div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Robo-Artisan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery data - 35 robot images with captions
+        const galleryData = [
+            { id: 1, category: "industrial", image: "https://media.istockphoto.com/id/849023956/photo/robot-assembly-line-in-car-factory.jpg?s=612x612&w=0&k=20&c=K39t_WpWlKB6I3iJco72kiscOxYdXl1ons-0VSf8yyo=", caption: "Industrial Assembly Robot" },
+            { id: 2, category: "service", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLx3wwdM9kP-iNuf_B72ik_LzkGgFiBhWtGQ&s", caption: "Home Assistant Robot" },
+            { id: 3, category: "exploration", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQB3sJM-cuToXpVwMaUOGHlhJxzoubQmKjww&s", caption: "Mars Exploration Rover" },
+            { id: 4, category: "medical", image: "https://www.ul.com/sites/default/files/styles/hero_boxed_width/public/2019-11/BNG-UL19-Safety-Testing-in-Healthcare-Robotics.jpg?itok=Mctj3230", caption: "Surgical Assistant Robot" },
+            { id: 5, category: "industrial", image: "https://images.stockcake.com/public/9/c/7/9c7c776a-3b09-4e24-8ecc-008fc17f9703_large/automated-assembly-line-stockcake.jpg", caption: "Automated Manufacturing Unit" },
+            { id: 6, category: "service", image: "https://www.personalrobots.biz/wp-content/uploads/2019/10/maidbot-maid-robot-cleaning-house-e1572449350963.jpg", caption: "Household Cleaning Robot" },
+            { id: 7, category: "exploration", image: "https://www.xboom.in/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-26-at-18.41.39.jpeg", caption: "Deep Sea Exploration Drone" },
+            { id: 8, category: "medical", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr4Lgi75wOJiAFMzwib5cvMOlAUrssmDbuMw&s", caption: "Patient Care Assistant" },
+            { id: 9, category: "industrial", image: "https://www.elektro-isola.com/media/fjse4di2/5dk_6992.jpg?rxy=0.52666666666666662,0.5325&width=1200&height=0&quality=80&v=1d9cc2e8594e570", caption: "Precision Welding Robot" },
+            { id: 10, category: "service", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHrn0MGNDHbQ45jHnLyFeZuzl5X0-vZHN94A&s", caption: "Restaurant Service Robot" },
+            { id: 11, category: "exploration", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7iwXHoEwAx_syrGoZWXEZv_RHiiqOAmn9Nw&s", caption: "Cave Exploration Robot" },
+            { id: 12, category: "medical", image: "https://media.licdn.com/dms/image/v2/C4E12AQFplYO8WKwU3Q/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1615503043610?e=2147483647&v=beta&t=nChdgdNDUgkByltmNq73wrzPuuMVCp_LWLwkHHdEjoI", caption: "Rehabilitation Exoskeleton" },
+            { id: 13, category: "industrial", image: "https://hillselectricalltd.co.uk/wp-content/uploads/2023/05/Automated-packaging-systems-2.jpg", caption: "Automated Packaging System" },
+            { id: 14, category: "service", image: "https://smprobotics.com/wp-content/uploads/2016/08/security_robot_artificial_intelligent.jpg", caption: "Security Patrol Robot" },
+            { id: 15, category: "exploration", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqU13uFRzqpLn7F7KZystTbRmCLccfmMu-uA&s", caption: "Arctic Research Robot" },
+            { id: 16, category: "medical", image: "https://thumbs.dreamstime.com/b/robot-assistant-examines-lung-images-advanced-medical-facility-diagnostic-purposes-robot-assistant-analyzes-lung-images-387251630.jpg", caption: "Diagnostic Assistant Robot" },
+            { id: 17, category: "industrial", image: "https://assets.robots.com/general/3_Industrial_Robots.png", caption: "Factory Automation Robot" },
+            { id: 18, category: "service", image: "https://teachdifferent.com/wp-content/uploads/2024/01/IMG_0359.jpeg", caption: "Educational Companion Robot" },
+            { id: 19, category: "exploration", image: "https://www.suasnews.com/wp-content/uploads/2014/05/VolcanoDrone.jpg", caption: "Volcano Research Drone" },
+            { id: 20, category: "medical", image: "https://thumbs.dreamstime.com/b/robot-working-pharmacy-ai-generated-image-387514681.jpg", caption: "Pharmacy Assistant Robot" },
+            { id: 21, category: "industrial", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY7a08043RiL6lP98PGaBw0ZSoL3rgnpfzQw&s", caption: "Quality Inspection Robot" },
+           
+        ];
+
+        // Function to generate gallery HTML
+        function generateGalleryItems(items) {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+            
+            items.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.setAttribute('data-category', item.category);
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.caption}" class="gallery-image">
+                    <div class="gallery-caption">${item.caption}</div>
+                `;
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Initialize the gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            generateGalleryItems(galleryData);
+            
+            // Initialize GSAP animations with ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate gallery items on scroll
+            gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+                gsap.to(item, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 85%",
+                        toggleActions: "play none none none",
+                    },
+                    delay: i * 0.1
+                });
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    if (filter === 'all') {
+                        // Show all items
+                        document.querySelectorAll('.gallery-item').forEach(item => {
+                            item.style.display = 'block';
+                        });
+                    } else {
+                        // Hide all items first
+                        document.querySelectorAll('.gallery-item').forEach(item => {
+                            item.style.display = 'none';
+                        });
+                        
+                        // Show items with matching category
+                        document.querySelectorAll(`.gallery-item[data-category="${filter}"]`).forEach(item => {
+                            item.style.display = 'block';
+                        });
+                    }
+                    
+                    // Reinitialize animations for visible items
+                    setTimeout(() => {
+                        gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+                            if (item.style.display !== 'none') {
+                                gsap.to(item, {
+                                    opacity: 1,
+                                    y: 0,
+                                    duration: 0.8,
+                                    ease: "power2.out",
+                                    scrollTrigger: {
+                                        trigger: item,
+                                        start: "top 85%",
+                                        toggleActions: "play none none none",
+                                    },
+                                    delay: i * 0.1
+                                });
+                            }
+                        });
+                    }, 100);
+                });
+            });
+        });
+
+         // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            // const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            
+            // if (!loggedInUser) {
+            //     // Redirect to login if not authenticated
+            //     window.location.href = 'login.html';
+            //     return;
+            // }
+            
+            // Display username
+            // document.getElementById('userWelcome').textContent = `Welcome, ${loggedInUser.username}`;
+            
+            // // Logout functionality
+            // document.getElementById('logoutBtn').addEventListener('click', function() {
+            //     localStorage.removeItem('loggedInUser');
+            //     window.location.href = 'login.html';
+            // });
+        });
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* --- Calculator Main Section --- */
+.calculator-main {
+    background-color:rgba(0, 0, 0, 0.6);
+    padding: 80px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.calculator-main .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.calculator-main .text-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #f5f2f2;
+}
+
+.calculator-main .text-content p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.calculator-main .text-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.calculator-main .text-content ul li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.calculator-main .text-content ul li i {
+    color: #007bff;
+    margin-right: 15px;
+    font-size: 1.4rem;
+    margin-top: 3px;
+}
+
+.calculator-main .image-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Cost Breakdown Section --- */
+.cost-breakdown {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.cost-breakdown .section-title {
+    margin-bottom: 10px;
+}
+
+.cost-breakdown .subtitle {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.breakdown-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-x: auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.breakdown-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.breakdown-table th, .breakdown-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.breakdown-table thead {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.breakdown-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.breakdown-table tfoot {
+    font-weight: bold;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .calculator-main .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-main .image-content {
+        order: -1;
+    }
+
+    .breakdown-table {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .breakdown-table th, .breakdown-table td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}

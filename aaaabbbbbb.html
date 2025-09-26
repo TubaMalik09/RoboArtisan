@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Artisan - Custom Robot Design Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --success: #38b000;
+            --warning: #ffbe0b;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark-blue: #16213e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a75ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(58, 134, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ccc;
+        }
+
+        /* Section Toggle */
+        .section-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            padding: 5px;
+            width: fit-content;
+            margin: 0 auto 40px;
+        }
+
+        .toggle-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content Sections */
+        .content-section {
+            display: none;
+            padding: 30px 0 60px;
+        }
+
+        #part-creator {
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Part Creator Styles */
+        .part-creator-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .upload-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px dashed var(--gray);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        #upload-zone {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #upload-zone:hover {
+            border-color: var(--primary);
+        }
+
+        .segmentation-controls {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider-container span {
+            min-width: 50px;
+            text-align: right;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Design Studio Styles */
+        .design-studio-content {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 30px;
+        }
+
+        .parts-library {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .category-tab.active {
+            background: var(--primary);
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .part-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .part-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .part-image {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .part-image img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .part-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .part-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .robot-canvas {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 600px;
+        }
+
+        .robot-base {
+            width: 300px;
+            height: 400px;
+            position: relative;
+        }
+
+        .robot-part {
+            position: absolute;
+            max-width: 100px;
+            max-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .robot-part.selected {
+            outline: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+
+        .customization-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .customization-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-btn {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: rgba(58, 134, 255, 0.2);
+        }
+
+        .action-panel {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* AI Assistant Styles */
+        .ai-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ai-assistant.active {
+            display: flex;
+        }
+
+        .ai-header {
+            padding: 15px;
+            background: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-body {
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ai-message {
+            display: flex;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            background: rgba(58, 134, 255, 0.2);
+        }
+
+        .user-message .message-bubble {
+            background: var(--primary);
+        }
+
+        .ai-footer {
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-footer input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+        }
+
+        .ai-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(58, 134, 255, 0.5);
+            z-index: 1001;
+            border: none;
+        }
+
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .design-studio-content {
+                grid-template-columns: 250px 1fr 250px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .part-creator-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .design-studio-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+            }
+            
+            .parts-library, .customization-panel {
+                height: auto;
+                min-height: 300px;
+            }
+            
+            .robot-canvas {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .parts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .action-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-toggle {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .toggle-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .parts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ai-assistant {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>Robo-Artisan</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-puzzle-piece"></i> Parts Library</a></li>
+                    <li><a href="#"><i class="fas fa-paint-brush"></i> Design Studio</a></li>
+                    <li><a href="#"><i class="fas fa-shopping-cart"></i> Marketplace</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <button class="btn btn-outline"><i class="fas fa-user"></i> Sign In</button>
+                <button class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Design Your Dream Robot</h2>
+            <p>Create custom robotic companions with our intuitive drag-and-drop interface. Choose from hundreds of parts or create your own!</p>
+            
+            <div class="section-toggle">
+                <div id="part-creator-btn" class="toggle-btn active"><i class="fas fa-plus-circle"></i> Part Creator</div>
+                <div id="design-studio-btn" class="toggle-btn"><i class="fas fa-paint-brush"></i> Design Studio</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Part Creator Section -->
+        <section id="part-creator" class="content-section">
+            <h2 class="section-title">Create Custom Robot Parts</h2>
+            
+            <div class="part-creator-content">
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Your Design</h3>
+                    <p>Upload an image of your robot part. We support JPG, PNG, and SVG formats.</p>
+                    
+                    <div id="upload-zone">
+                        <p>Drag & drop your image here or</p>
+                        <button id="upload-btn" class="btn btn-primary"><i class="fas fa-upload"></i> Browse Files</button>
+                        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <img id="part-image" style="display: none; max-width: 100%; margin-top: 20px; border-radius: 10px;">
+                </div>
+                
+                <div class="segmentation-controls">
+                    <h3>Part Segmentation</h3>
+                    <p>Adjust the sliders to define how your part should be segmented</p>
+                    
+                    <div class="control-group">
+                        <label for="head-height">Head Height</label>
+                        <div class="slider-container">
+                            <input type="range" id="head-height" min="10" max="50" value="25">
+                            <span id="head-height-value">25%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="torso-height">Torso Height</label>
+                        <div class="slider-container">
+                            <input type="range" id="torso-height" min="20" max="60" value="40">
+                            <span id="torso-height-value">40%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="legs-height">Legs Height</label>
+                        <div class="slider-container">
+                            <input type="range" id="legs-height" min="20" max="60" value="35">
+                            <span id="legs-height-value">35%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="arm-width">Arm Width</label>
+                        <div class="slider-container">
+                            <input type="range" id="arm-width" min="10" max="40" value="20">
+                            <span id="arm-width-value">20%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="process-btn" class="btn btn-primary" disabled><i class="fas fa-cog"></i> Process Image</button>
+                        <button id="generate-parts-btn" class="btn btn-primary" disabled><i class="fas fa-puzzle-piece"></i> Generate Parts</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design Studio Section -->
+        <section id="design-studio" class="content-section">
+            <h2 class="section-title">Design Your Robot</h2>
+            
+            <div class="design-studio-content">
+                <div class="parts-library">
+                    <h3>Parts Library</h3>
+                    
+                    <div class="category-tabs">
+                        <div class="category-tab active" data-category="all">All</div>
+                        <div class="category-tab" data-category="head">Heads</div>
+                        <div class="category-tab" data-category="torso">Torsos</div>
+                        <div class="category-tab" data-category="arm">Arms</div>
+                        <div class="category-tab" data-category="leg">Legs</div>
+                        <div class="category-tab" data-category="accessory">Accessories</div>
+                    </div>
+                    
+                    <div class="parts-grid" id="parts-grid">
+                        <!-- Part items will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="robot-canvas">
+                    <div class="robot-base">
+                        <!-- Robot parts will be added here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="customization-panel">
+                    <div class="stats-panel">
+                        <h3>Robot Stats</h3>
+                        <div class="stat-item">
+                            <span>Total Weight:</span>
+                            <span id="total-weight">0.0 kg</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Total Power:</span>
+                            <span id="total-power">0 W</span>
+                        </div>
+                    </div>
+                    
+                    <div class="customization-controls">
+                        <button class="control-btn" id="color-btn"><i class="fas fa-palette"></i> Change Color</button>
+                        <button class="control-btn" id="rotate-btn"><i class="fas fa-sync"></i> Rotate Part</button>
+                        <button class="control-btn" id="scale-btn"><i class="fas fa-expand"></i> Scale Part</button>
+                        <button class="control-btn" id="ai-suggest-btn"><i class="fas fa-robot"></i> AI Suggestion</button>
+                    </div>
+                    
+                    <div class="action-panel">
+                        <button class="btn btn-outline" id="reset-btn"><i class="fas fa-trash"></i> Reset</button>
+                        <button class="btn btn-primary" id="save-btn"><i class="fas fa-save"></i> Save Design</button>
+                        <button class="btn btn-primary" id="export-btn"><i class="fas fa-download"></i> Export</button>
+                        <button class="btn btn-primary" id="share-btn"><i class="fas fa-share"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="ai-assistant">
+        <div class="ai-header">
+            <h3><i class="fas fa-robot"></i> Robo-Assistant</h3>
+            <button id="minimize-ai"><i class="fas fa-minus"></i></button>
+        </div>
+        <div class="ai-body">
+            <div class="ai-message">
+                <div class="message-bubble">
+                    Hello! I'm Robo-Assistant, here to help you design amazing robots. What would you like to create today?
+                </div>
+            </div>
+        </div>
+        <div class="ai-footer">
+            <input type="text" id="ai-input" placeholder="Ask me anything...">
+            <button class="btn btn-primary" id="ai-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <button class="ai-toggle" id="ai-toggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Message Box -->
+    <div class="message-box" id="message-box">
+        <span id="message-text"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Robo-Artisan</div>
+            
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Robo-Artisan. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialization when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize section toggling
+            initSectionToggle();
+            
+            // Initialize design studio functionality
+            initDesignStudio();
+            
+            // Initialize part creator functionality
+            initPartCreator();
+            
+            // Initialize AI assistant
+            initAIAssistant();
+            
+            // Initialize scroll animations
+            initScrollAnimations();
+            
+            // Initialize drag and drop functionality
+            initDragAndDrop();
+            
+            // Generate sample parts
+            generateSampleParts();
+        });
+
+        // Toggle between Part Creator and Design Studio
+        function initSectionToggle() {
+            const partCreatorBtn = document.getElementById('part-creator-btn');
+            const designStudioBtn = document.getElementById('design-studio-btn');
+            const partCreatorSection = document.getElementById('part-creator');
+            const designStudioSection = document.getElementById('design-studio');
+            
+            partCreatorBtn.addEventListener('click', function() {
+                partCreatorBtn.classList.add('active');
+                designStudioBtn.classList.remove('active');
+                partCreatorSection.style.display = 'block';
+                designStudioSection.style.display = 'none';
+            });
+            
+            designStudioBtn.addEventListener('click', function() {
+                designStudioBtn.classList.add('active');
+                partCreatorBtn.classList.remove('active');
+                designStudioSection.style.display = 'block';
+                partCreatorSection.style.display = 'none';
+            });
+        }
+
+        // Generate sample parts for the parts library
+        function generateSampleParts() {
+            const partsGrid = document.getElementById('parts-grid');
+            
+            const sampleParts = [
+                { name: 'Basic Head', type: 'head', category: 'head', weight: 2.5, power: 25, color: '3a86ff' },
+                { name: 'Advanced Head', type: 'head', category: 'head', weight: 3.2, power: 40, color: '8338ec' },
+                { name: 'Basic Torso', type: 'torso', category: 'torso', weight: 5.0, power: 50, color: 'ff006e' },
+                { name: 'Heavy-Duty Torso', type: 'torso', category: 'torso', weight: 8.5, power: 80, color: 'fb5607' },
+                { name: 'Basic Arm', type: 'arm_left', category: 'arm', weight: 2.0, power: 20, color: 'ffbe0b' },
+                { name: 'Articulated Arm', type: 'arm_right', category: 'arm', weight: 3.0, power: 35, color: '38b000' },
+                { name: 'All-Terrain Legs', type: 'legs', category: 'leg', weight: 6.5, power: 45, color: '3a86ff' },
+                { name: 'High-Speed Legs', type: 'legs', category: 'leg', weight: 4.5, power: 60, color: '8338ec' },
+                { name: 'Antenna', type: 'accessory', category: 'accessory', weight: 0.5, power: 10, color: 'ff006e' },
+                { name: 'Sensor Array', type: 'accessory', category: 'accessory', weight: 1.2, power: 25, color: 'fb5607' },
+                { name: 'Tool Arm', type: 'arm_left', category: 'arm', weight: 3.5, power: 30, color: 'ffbe0b' },
+                { name: 'Gripper Hand', type: 'arm_right', category: 'arm', weight: 2.2, power: 15, color: '38b000' }
+            ];
+            
+            sampleParts.forEach(part => {
+                const partItem = document.createElement('div');
+                partItem.className = 'part-item';
+                partItem.setAttribute('data-category', part.category);
+                partItem.setAttribute('data-part-type', part.type);
+                partItem.setAttribute('data-weight', part.weight);
+                partItem.setAttribute('data-power', part.power);
+                
+                partItem.innerHTML = `
+                    <div class="part-image">
+                        <img src="https://placehold.co/100x100/${part.color}/white?text=${part.name.replace(' ', '+')}" alt="${part.name}">
+                    </div>
+                    <div class="part-info">
+                        <h4>${part.name}</h4>
+                        <div class="part-stats">
+                            <span><i class="fas fa-bolt"></i> ${part.power}W</span>
+                            <span><i class="fas fa-weight-hanging"></i> ${part.weight}kg</span>
+                        </div>
+                    </div>
+                `;
+                
+                partsGrid.appendChild(partItem);
+            });
+        }
+
+        // Design Studio functionality
+        function initDesignStudio() {
+            const robotPreview = document.querySelector('.robot-base');
+            const partsGrid = document.getElementById('parts-grid');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            
+            let totalWeight = 0;
+            let totalPower = 0;
+            let selectedPart = null;
+            
+            // Parts ko track karne ke liye ek Map
+            const currentRobotParts = new Map(); // Key: partType, Value: partImg element
+
+            // Initialize part items
+            const partItems = document.querySelectorAll('.part-item');
+            partItems.forEach(part => {
+                part.addEventListener('click', function() {
+                    const partType = this.getAttribute('data-part-type');
+                    const partImage = this.querySelector('img').src;
+                    const partWeight = parseFloat(this.getAttribute('data-weight'));
+                    const partPower = parseFloat(this.getAttribute('data-power'));
+                    
+                    addPartToRobot(partType, partImage, partWeight, partPower);
+                });
+            });
+            
+            // Initialize category filtering
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    filterParts(category);
+                });
+            });
+            
+            // Filter parts by category
+            function filterParts(category) {
+                const partItems = document.querySelectorAll('.part-item');
+                
+                partItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Add part to robot
+            function addPartToRobot(partType, partImage, partWeight, partPower) {
+                // Remove existing part of the same type if it exists
+                const existingPart = robotPreview.querySelector(`.robot-${partType}`);
+                if (existingPart) {
+                    const oldWeight = parseFloat(existingPart.getAttribute('data-weight'));
+                    const oldPower = parseFloat(existingPart.getAttribute('data-power'));
+                    totalWeight -= oldWeight;
+                    totalPower -= oldPower;
+                    existingPart.remove();
+                    currentRobotParts.delete(partType);
+                }
+                
+                // Create new part element
+                const partElement = document.createElement('img');
+                partElement.className = `robot-part robot-${partType}`;
+                partElement.src = partImage;
+                partElement.setAttribute('data-part-type', partType);
+                partElement.setAttribute('data-weight', partWeight);
+                partElement.setAttribute('data-power', partPower);
+                
+                // Add to robot preview
+                robotPreview.appendChild(partElement);
+                currentRobotParts.set(partType, partElement);
+                
+                // Update stats
+                totalWeight += partWeight;
+                totalPower += partPower;
+                
+                document.getElementById('total-weight').textContent = totalWeight.toFixed(1) + ' kg';
+                document.getElementById('total-power').textContent = totalPower.toFixed(0) + ' W';
+                
+                showMessage('Part added to robot!');
+            }
+            
+            // Reset button
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                const robotParts = document.querySelectorAll('.robot-part');
+                robotParts.forEach(part => part.remove());
+                currentRobotParts.clear();
+                
+                totalWeight = 0;
+                totalPower = 0;
+                
+                document.getElementById('total-weight').textContent = totalWeight.toFixed(1) + ' kg';
+                document.getElementById('total-power').textContent = totalPower.toFixed(0) + ' W';
+                
+                showMessage('Design reset!');
+            });
+
+            // Color Button Functionality
+            document.getElementById('color-btn').addEventListener('click', function() {
+                if (selectedPart) {
+                    const colors = ['hue-rotate(60deg)', 'hue-rotate(120deg)', 'hue-rotate(180deg)', 'grayscale(100%)', 'none'];
+                    let currentColorFilter = selectedPart.style.filter || 'none';
+                    let currentIndex = colors.indexOf(currentColorFilter);
+                    let nextIndex = (currentIndex + 1) % colors.length;
+                    selectedPart.style.filter = colors[nextIndex];
+                    showMessage('Part color changed!');
+                } else {
+                    showMessage('Please select a part first!');
+                }
+            });
+
+            // Rotate Button Functionality
+            document.getElementById('rotate-btn').addEventListener('click', function() {
+                if (selectedPart) {
+                    let currentRotation = parseInt(selectedPart.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+                    let newRotation = currentRotation + 45;
+                    selectedPart.style.transform = `rotate(${newRotation}deg)`;
+                    showMessage('Part rotated!');
+                } else {
+                    showMessage('Please select a part first!');
+                }
+            });
+
+            // Save Button (downloads an image of the design)
+            document.getElementById('save-btn').addEventListener('click', function() {
+                if (selectedPart) {
+                    selectedPart.classList.remove('selected');
+                    selectedPart = null;
+                }
+                html2canvas(robotPreview).then(canvas => {
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = 'robot_design.png';
+                    link.click();
+                });
+                showMessage('Design saved as PNG!');
+            });
+
+            // Export Button (downloads an image of the design)
+            document.getElementById('export-btn').addEventListener('click', function() {
+                if (selectedPart) {
+                    selectedPart.classList.remove('selected');
+                    selectedPart = null;
+                }
+                html2canvas(robotPreview).then(canvas => {
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = 'exported_robot_design.png';
+                    link.click();
+                });
+                showMessage('Design exported as PNG!');
+            });
+
+            // AI Suggest Button
+            document.getElementById('ai-suggest-btn').addEventListener('click', function() {
+                const suggestions = [
+                    "Try adding a Basic Head and Basic Torso to get started!",
+                    "For a humanoid robot, add Articulated Arms and Legs.",
+                    "Heavy-Duty Arms would be great for industrial applications.",
+                    "Add an Antenna for better communication capabilities.",
+                    "Tank Treads are perfect for rough terrain navigation."
+                ];
+                
+                const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+                
+                // Display the suggestion in the AI chat
+                displayMessage(randomSuggestion, 'ai');
+                
+                showMessage('AI suggestion provided!');
+            });
+
+            // Add click event to robot parts for selection
+            robotPreview.addEventListener('click', function(e) {
+                if (e.target.classList.contains('robot-part')) {
+                    // Remove selection from previously selected part
+                    if (selectedPart) {
+                        selectedPart.classList.remove('selected');
+                    }
+                    
+                    // Set new selection
+                    selectedPart = e.target;
+                    selectedPart.classList.add('selected');
+                } else if (selectedPart) {
+                    // If clicking elsewhere, deselect
+                    selectedPart.classList.remove('selected');
+                    selectedPart = null;
+                }
+            });
+
+            // --- AI Chat Functionality ---
+            const chatContainer = document.querySelector('.ai-body');
+            const inputField = document.getElementById('ai-input');
+            const sendBtn = document.getElementById('ai-send');
+
+            function displayMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('ai-message');
+                if (sender === 'user') {
+                    messageDiv.classList.add('user-message');
+                }
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.classList.add('message-bubble');
+                bubbleDiv.textContent = text;
+                messageDiv.appendChild(bubbleDiv);
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+
+            function getLanguage(message) {
+                const romanKeywords = ['kesy ho', 'kese ho', 'tum kon ho', 'shukriya', 'yeh website kia hai', 'kaise kam karega', 'drag kro', 'kitne parts hain', 'robot bna do', 'insan jesa robot'];
+                const lowerCaseMessage = message.toLowerCase();
+                for (let keyword of romanKeywords) {
+                    if (lowerCaseMessage.includes(keyword)) {
+                        return 'roman';
+                    }
+                }
+                return 'english';
+            }
+
+            function getReply(message) {
+                const lowerCaseMessage = message.toLowerCase();
+                const lang = getLanguage(lowerCaseMessage);
+
+                const englishReplies = {
+                    greetings: 'Hi there! How can I help you design the perfect robotic companion?',
+                    wellbeing: 'I am an AI, designed to help you. I am working perfectly! How are you today?',
+                    identity: 'I am the Robo-Artisan AI assistant, here to guide you through your robot design process.',
+                    thanks: 'You\'re welcome! I\'m happy to help.',
+                    basicIdea: 'Robo-Artisan is a unique web platform where you can design your own custom robots using a simple drag-and-drop interface. Our main purpose is to make robot creation fun and accessible for everyone, whether you are a hobbyist or a professional.',
+                    howToUse: 'You can click on parts from the library to add them to your robot. You can also customize them with the controls below the canvas.',
+                    partsInfo: 'We have several categories: Heads, Torsos, Arms, Legs, and Accessories. You can select them using the category buttons above the parts list.',
+                    designRobot: 'Sure! Tell me what kind of robot you want to build (e.g., a drone, a car, a humanoid) and I can suggest parts.',
+                    humanoid: 'For a humanoid robot, I recommend a "Basic Torso," "Basic Arms," and "All-Terrain Legs" to start with. You can find these in the Parts Library.',
+                    drone: 'To build a drone, you will need a lightweight chassis (torso) and powerful propulsion systems. Check the "Accessories" for suitable parts.',
+                    export: 'Once your design is complete, click the "Export" button below the canvas to save it as an image.',
+                    default: 'Sorry, I am still learning. Please ask me about robot design or how to use the website. For example, "How do I add a part?"'
+                };
+
+                const romanReplies = {
+                    greetings: 'Assalam-o-Alaikum! Main aap ki robot design main kaise madad kar sakta hoon?',
+                    wellbeing: 'Main aik AI hoon jo aap ki madad ke liye banaya gaya hai. Main theek kaam kar raha hoon! Aap kaise hain?',
+                    identity: 'Main Robo-Artisan ka AI assistant hoon, jo aap ko aap ka robot design karne main guide karne ke liye hai.',
+                    thanks: 'Khush Amdeed! Main aap ki madad kar ke khush hoon.',
+                    basicIdea: 'Robo-Artisan aik anokha web platform hai jahan aap aik simple interface ke zariye apne custom robots design kar sakte hain. Hamara maqsad robot banana sab ke liye asaan aur mazedar banana hai, chahe aap aik hobbyist hon ya professional.',
+                    howToUse: 'Aap "Parts Library" se parts par click kar ke apna robot bana sakte hain. Aap unhein canvas ke neeche diye gaye controls se customize bhi kar sakte hain.',
+                    partsInfo: 'Hamare paas kai categories hain: Heads, Torsos, Arms, Legs, aur Accessories. Aap unhein parts list ke oopar diye gaye category buttons se select kar sakte hain.',
+                    designRobot: 'Jee zaroor! Batayen aap kis tarah ka robot banana chahte hain (maslan, aik drone, aik car, ya aik insaan jesa robot) aur main aap ko parts suggest kar sakta hoon.',
+                    humanoid: 'Aik insaan jese robot ke liye, main shuruat main "Basic Torso," "Basic Arms," aur "All-Terrain Legs" suggest karunga. Ye aap ko Parts Library main mil jayenge.',
+                    drone: 'Drone banane ke liye, aap ko aik halki phulki chassis (torso) aur taqatwar propulsion systems ki zaroorat hogi. "Accessories" main munasib parts check karen.',
+                    export: 'Jab aap ka design complete ho jaye, canvas ke neeche diye gaye "Export" button par click kar ke use image ke taur par save kar sakte hain.',
+                    default: 'Maazrat, main abhi seekh raha hoon. Barah-e-meherbani robot design ya website ke use ke bare main poochain. Maslan, "Main aik part kaise add karun?"'
+                };
+
+                const replies = lang === 'roman' ? romanReplies : englishReplies;
+
+                if (lowerCaseMessage.includes('hello') || lowerCaseMessage.includes('hi') || lowerCaseMessage.includes('salam')) {
+                    return replies.greetings;
+                } else if (lowerCaseMessage.includes('kesy ho') || lowerCaseMessage.includes('kese ho') || lowerCaseMessage.includes('how are you')) {
+                    return replies.wellbeing;
+                } else if (lowerCaseMessage.includes('tum kon ho') || lowerCaseMessage.includes('who are you')) {
+                    return replies.identity;
+                } else if (lowerCaseMessage.includes('thank you') || lowerCaseMessage.includes('shukriya')) {
+                    return replies.thanks;
+                } else if (lowerCaseMessage.includes('basic idea') || lowerCaseMessage.includes('yeh website kia hai') || lowerCaseMessage.includes('purpose kia hai') || lowerCaseMessage.includes('ye use kia h') || lowerCaseMessage.includes('what is this website')) {
+                    return replies.basicIdea;
+                } else if (lowerCaseMessage.includes('ye work kesy kry ga') || lowerCaseMessage.includes('kaise kam karega') || lowerCaseMessage.includes('how to use')) {
+                    return replies.howToUse;
+                } else if (lowerCaseMessage.includes('drag and drop') || lowerCaseMessage.includes('drag kro')) {
+                    return replies.howToUse;
+                } else if (lowerCaseMessage.includes('kitne parts hain') || lowerCaseMessage.includes('parts categories')) {
+                    return replies.partsInfo;
+                } else if (lowerCaseMessage.includes('robot bna do') || lowerCaseMessage.includes('design a robot')) {
+                    return replies.designRobot;
+                } else if (lowerCaseMessage.includes('humanoid robot') || lowerCaseMessage.includes('insan jesa robot')) {
+                    return replies.humanoid;
+                } else if (lowerCaseMessage.includes('drone') || lowerCaseMessage.includes('flying robot')) {
+                    return replies.drone;
+                } else if (lowerCaseMessage.includes('export') || lowerCaseMessage.includes('download')) {
+                    return replies.export;
+                } else {
+                    return replies.default;
+                }
+            }
+
+            sendBtn.addEventListener('click', () => {
+                const userMessage = inputField.value.trim();
+                if (userMessage === '') return;
+                displayMessage(userMessage, 'user');
+                inputField.value = '';
+                
+                setTimeout(() => {
+                    const reply = getReply(userMessage);
+                    displayMessage(reply, 'ai');
+                }, 500);
+            });
+
+            inputField.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    sendBtn.click();
+                }
+            });
+        }
+
+        // Part Creator functionality
+        function initPartCreator() {
+            const uploadZone = document.getElementById('upload-zone');
+            const fileInput = document.getElementById('image-upload');
+            const uploadBtn = document.getElementById('upload-btn');
+            const partImage = document.getElementById('part-image');
+            const processBtn = document.getElementById('process-btn');
+            const generateBtn = document.getElementById('generate-parts-btn');
+            
+            // Slider elements
+            const headHeightSlider = document.getElementById('head-height');
+            const torsoHeightSlider = document.getElementById('torso-height');
+            const legsHeightSlider = document.getElementById('legs-height');
+            const armWidthSlider = document.getElementById('arm-width');
+            
+            const headHeightValue = document.getElementById('head-height-value');
+            const torsoHeightValue = document.getElementById('torso-height-value');
+            const legsHeightValue = document.getElementById('legs-height-value');
+            const armWidthValue = document.getElementById('arm-width-value');
+            
+            // Update slider value displays
+            headHeightSlider.addEventListener('input', function() {
+                headHeightValue.textContent = `${this.value}%`;
+            });
+            
+            torsoHeightSlider.addEventListener('input', function() {
+                torsoHeightValue.textContent = `${this.value}%`;
+            });
+            
+            legsHeightSlider.addEventListener('input', function() {
+                legsHeightValue.textContent = `${this.value}%`;
+            });
+            
+            armWidthSlider.addEventListener('input', function() {
+                armWidthValue.textContent = `${this.value}%`;
+            });
+            
+            // Upload button click
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            // File input change
+            fileInput.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        partImage.src = e.target.result;
+                        partImage.style.display = 'block';
+                        
+                        // Enable process button
+                        processBtn.disabled = false;
+                    };
+                    
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            // Drag and drop for upload zone
+            uploadZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--primary)';
+                uploadZone.style.backgroundColor = 'rgba(58, 134, 255, 0.2)';
+            });
+            
+            uploadZone.addEventListener('dragleave', function() {
+                uploadZone.style.borderColor = 'var(--gray)';
+                uploadZone.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+            });
+            
+            uploadZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--gray)';
+                uploadZone.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    fileInput.files = e.dataTransfer.files;
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        partImage.src = e.target.result;
+                        partImage.style.display = 'block';
+                        
+                        // Enable process button
+                        processBtn.disabled = false;
+                    };
+                    
+                    reader.readAsDataURL(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // Process image button
+            processBtn.addEventListener('click', function() {
+                // Show loading state
+                processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                processBtn.disabled = true;
+                
+                // Simulate background removal and processing
+                setTimeout(function() {
+                    // Enable generate parts button
+                    generateBtn.disabled = false;
+                    
+                    // Reset process button
+                    processBtn.innerHTML = '<i class="fas fa-cog"></i> Process Image';
+                    processBtn.disabled = false;
+                    
+                    showMessage('Background removed and image processed successfully!');
+                }, 2000);
+            });
+            
+            // Generate parts button
+            generateBtn.addEventListener('click', function() {
+                // Show loading state
+                generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Parts...';
+                generateBtn.disabled = true;
+                
+                // Simulate parts generation
+                setTimeout(function() {
+                    // Add generated parts to the parts library
+                    addGeneratedPartsToLibrary();
+                    
+                    // Reset generate button
+                    generateBtn.innerHTML = '<i class="fas fa-puzzle-piece"></i> Generate Parts';
+                    generateBtn.disabled = false;
+                    
+                    showMessage('Parts generated successfully! You can now use them in the Design Studio.');
+                }, 1500);
+            });
+            
+            // Add generated parts to the parts library
+            function addGeneratedPartsToLibrary() {
+                const partsGrid = document.getElementById('parts-grid');
+                
+                // Create part items for each segment
+                const partTypes = ['head', 'torso', 'arm_left', 'arm_right', 'legs'];
+                const partNames = ['Custom Head', 'Custom Torso', 'Custom Arm (L)', 'Custom Arm (R)', 'Custom Legs'];
+                const partColors = ['3a86ff', '8338ec', 'ff006e', 'ff006e', '38b000'];
+                
+                partTypes.forEach((type, index) => {
+                    const partItem = document.createElement('div');
+                    partItem.className = 'part-item';
+                    partItem.setAttribute('data-category', type.includes('arm') ? 'arm' : type.includes('leg') ? 'leg' : type);
+                    partItem.setAttribute('data-part-type', type);
+                    partItem.setAttribute('data-weight', (1 + (index * 0.5)).toFixed(1));
+                    partItem.setAttribute('data-power', 25 + (index * 5));
+                    
+                    partItem.innerHTML = `
+                        <div class="part-image">
+                            <img src="https://placehold.co/100x100/${partColors[index]}/white?text=C${index + 1}" alt="${partNames[index]}">
+                        </div>
+                        <div class="part-info">
+                            <h4>${partNames[index]}</h4>
+                            <div class="part-stats">
+                                <span><i class="fas fa-bolt"></i> ${25 + (index * 5)}W</span>
+                                <span><i class="fas fa-weight-hanging"></i> ${(1 + (index * 0.5)).toFixed(1)}kg</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Add click event
+                    partItem.addEventListener('click', function() {
+                        const partType = this.getAttribute('data-part-type');
+                        const partImage = this.querySelector('img').src;
+                        const partWeight = parseFloat(this.getAttribute('data-weight'));
+                        const partPower = parseFloat(this.getAttribute('data-power'));
+                        
+                        // Switch to design studio
+                        document.getElementById('design-studio-btn').click();
+                        
+                        // Add part to robot
+                        setTimeout(() => {
+                            // This function should be defined in the design studio
+                            if (typeof addPartToRobot === 'function') {
+                                addPartToRobot(partType, partImage, partWeight, partPower);
+                            }
+                        }, 100);
+                    });
+                    
+                    // Add to parts grid at the beginning
+                    partsGrid.insertBefore(partItem, partsGrid.firstChild);
+                });
+            }
+        }
+
+        // AI Assistant functionality
+        function initAIAssistant() {
+            const aiToggle = document.getElementById('ai-toggle');
+            const aiAssistant = document.getElementById('ai-assistant');
+            const minimizeAI = document.getElementById('minimize-ai');
+            const aiInput = document.getElementById('ai-input');
+            const aiSend = document.getElementById('ai-send');
+            const aiBody = document.querySelector('.ai-body');
+            
+            // Toggle AI assistant
+            aiToggle.addEventListener('click', function() {
+                aiAssistant.classList.toggle('active');
+            });
+            
+            // Minimize AI assistant
+            minimizeAI.addEventListener('click', function() {
+                aiAssistant.classList.remove('active');
+            });
+            
+            // Send message to AI
+            function sendAIMessage() {
+                const message = aiInput.value.trim();
+                
+                if (message === '') return;
+                
+                // Add user message to chat
+                addMessageToChat(message, 'user');
+                
+                // Clear input
+                aiInput.value = '';
+                
+                // Simulate AI response after a short delay
+                setTimeout(() => {
+                    const response = generateAIResponse(message);
+                    addMessageToChat(response, 'ai');
+                }, 1000);
+            }
+            
+            // Send button click
+            aiSend.addEventListener('click', sendAIMessage);
+            
+            // Enter key in input
+            aiInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendAIMessage();
+                }
+            });
+            
+            // Add message to chat
+            function addMessageToChat(message, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `ai-message ${sender}-message`;
+                
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'message-bubble';
+                bubbleDiv.textContent = message;
+                
+                messageDiv.appendChild(bubbleDiv);
+                aiBody.appendChild(messageDiv);
+                
+                // Scroll to bottom
+                aiBody.scrollTop = aiBody.scrollHeight;
+            }
+            
+            // Generate AI response based on user message
+            function generateAIResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                    return "Hello! I'm Robo-Assistant, here to help you design amazing robots. What would you like to create today?";
+                } else if (lowerMessage.includes('help') || lowerMessage.includes('how')) {
+                    return "I can help you with: 1) Creating custom parts from images, 2) Assembling your robot, 3) Customizing parts with colors and rotations, 4) Exporting your design. What do you need help with?";
+                } else if (lowerMessage.includes('part') || lowerMessage.includes('create')) {
+                    return "To create a custom part, go to the Part Creator section, upload an image, adjust the segmentation sliders, and generate parts. These will then be available in the Design Studio.";
+                } else if (lowerMessage.includes('design') || lowerMessage.includes('assemble')) {
+                    return "In the Design Studio, click on parts from the library to add them to your robot. You can customize each part's color, rotation, and scale using the controls on the right.";
+                } else if (lowerMessage.includes('export') || lowerMessage.includes('save')) {
+                    return "You can save your design to continue later, export it as a PNG image, or add it to your cart for potential 3D printing or sharing.";
+                } else {
+                    return "I'm still learning about robot design. Could you ask me something about creating parts or assembling robots?";
+                }
+            }
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Check on load and scroll
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        }
+
+        // Drag and drop functionality
+        function initDragAndDrop() {
+            const partsGrid = document.getElementById('parts-grid');
+            const robotCanvas = document.querySelector('.robot-canvas .robot-base');
+            
+            // Make all part items draggable
+            document.querySelectorAll('.part-item').forEach(item => {
+                item.setAttribute('draggable', 'true');
+                
+                // Add drag event listeners
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragend', handleDragEnd);
+            });
+            
+            // Add drop event listeners to canvas
+            robotCanvas.addEventListener('dragover', handleDragOver);
+            robotCanvas.addEventListener('drop', handleDrop);
+            
+            // Track the currently dragged part
+            let draggedPart = null;
+            
+            function handleDragStart(e) {
+                draggedPart = this;
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', this.getAttribute('data-part-type'));
+                
+                // Add a class for visual feedback
+                this.classList.add('dragging');
+            }
+            
+            function handleDragEnd(e) {
+                // Remove visual feedback
+                this.classList.remove('dragging');
+                draggedPart = null;
+            }
+            
+            function handleDragOver(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                return false;
+            }
+            
+            function handleDrop(e) {
+                e.preventDefault();
+                
+                if (!draggedPart) return;
+                
+                const partType = draggedPart.getAttribute('data-part-type');
+                const partImage = draggedPart.querySelector('img').src;
+                const partWeight = parseFloat(draggedPart.getAttribute('data-weight'));
+                const partPower = parseFloat(draggedPart.getAttribute('data-power'));
+                
+                // Add the part to the robot
+                addPartToRobot(partType, partImage, partWeight, partPower);
+                
+                return false;
+            }
+            
+            // Add part to robot with proper positioning
+            function addPartToRobot(partType, partImage, partWeight, partPower) {
+                // Remove existing part of the same type if it exists
+                const existingPart = document.querySelector(`.robot-${partType}`);
+                if (existingPart) {
+                    existingPart.remove();
+                }
+                
+                // Create new part element
+                const partElement = document.createElement('img');
+                partElement.className = `robot-part robot-${partType}`;
+                partElement.src = partImage;
+                partElement.setAttribute('data-part-type', partType);
+                partElement.setAttribute('data-weight', partWeight);
+                partElement.setAttribute('data-power', partPower);
+                
+                // Position the part based on its type
+                switch(partType) {
+                    case 'head':
+                        partElement.style.top = '0';
+                        partElement.style.left = '50%';
+                        partElement.style.transform = 'translateX(-50%)';
+                        partElement.style.zIndex = '10';
+                        break;
+                    case 'torso':
+                        partElement.style.top = '100px';
+                        partElement.style.left = '50%';
+                        partElement.style.transform = 'translateX(-50%)';
+                        partElement.style.zIndex = '9';
+                        break;
+                    case 'arm_left':
+                        partElement.style.top = '120px';
+                        partElement.style.left = '0';
+                        partElement.style.zIndex = '8';
+                        partElement.style.transformOrigin = 'right center';
+                        break;
+                    case 'arm_right':
+                        partElement.style.top = '120px';
+                        partElement.style.right = '0';
+                        partElement.style.left = 'auto';
+                        partElement.style.zIndex = '8';
+                        partElement.style.transformOrigin = 'left center';
+                        break;
+                    case 'leg_left':
+                        partElement.style.top = '280px';
+                        partElement.style.left = '80px';
+                        partElement.style.zIndex = '7';
+                        partElement.style.transformOrigin = 'top center';
+                        break;
+                    case 'leg_right':
+                        partElement.style.top = '280px';
+                        partElement.style.right = '80px';
+                        partElement.style.left = 'auto';
+                        partElement.style.zIndex = '7';
+                        partElement.style.transformOrigin = 'top center';
+                        break;
+                    case 'accessory':
+                        partElement.style.top = '50px';
+                        partElement.style.right = '0';
+                        partElement.style.left = 'auto';
+                        partElement.style.zIndex = '11';
+                        break;
+                }
+                
+                // Add to robot canvas
+                robotCanvas.appendChild(partElement);
+                
+                // Update stats
+                updateRobotStats();
+                
+                showMessage('Part added to robot!');
+            }
+            
+            // Update robot stats display
+            function updateRobotStats() {
+                let totalWeight = 0;
+                let totalPower = 0;
+                
+                document.querySelectorAll('.robot-part').forEach(part => {
+                    totalWeight += parseFloat(part.getAttribute('data-weight'));
+                    totalPower += parseFloat(part.getAttribute('data-power'));
+                });
+                
+                document.getElementById('total-weight').textContent = totalWeight.toFixed(1) + ' kg';
+                document.getElementById('total-power').textContent = totalPower.toFixed(0) + ' W';
+            }
+        }
+
+        // Show message
+        function showMessage(text) {
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            
+            messageText.textContent = text;
+            messageBox.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Artisan | AI-Powered Robot Design Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;极客时间700&display=swap" rel="stylesheet">
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Add logout button styling */
+        .user-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-welcome {
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Rest of your existing CSS remains the same */
+        /* ... */
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a id="log-link" href="index.html">
+                    <i class="fas fa-robot"></i>
+                    <span>Robo-Artisan</span>
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="design-studio.html">Design Studio</a></li>
+                <li class="dropdown">
+                    <a href="categories.html" class="dropbtn">Categories <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="category-designs.html?category=industrial">Industrial Robots</a>
+                        <a href="category-designs.html?category=service">Service Robots</a>
+                        <a href="category-designs.html?category=exploration">Exploration Robots</a>
+                        <a href="category-designs.html?category=medical">Medical Robots</a>
+                    </div>
+                </li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-menu">
+                <span class="user-welcome" id="userWelcome">Welcome, User</span>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+ <section class="hero">
+        <video autoplay loop muted playsinline class="background-video">
+            <source src="videos/cat-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay"></div>
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-particles"></div>
+        
+        <div class="container">
+            <div class="hero-content gsap-animate scale-down">
+                <h1>Robo-Artisan</h1>
+                <h2>AI-Powered Robot Design Studio</h2>
+                <p>Create your perfect robotic companion with our intuitive design tools and AI assistance</p>
+                <div class="hero-buttons">
+                    <a href="design-studio.html" class="btn btn-primary btn-large">Start Designing</a>
+                    <a href="#features-section" class="btn btn-secondary btn-large scroll-link">Explore Features</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="features" id="features-section">
+        <div class="container">
+            <h2 class="section-title gsap-animate slide-from-top">Our Features</h2>
+            <div class="features-grid">
+                <div class="feature-card gsap-animate slide-from-bottom">
+                    <div class="feature-icon">
+                        <img src="images/8618942.png" alt="AI Brain Assistant Icon" class="feature-img img-fluid">
+                    </div>
+                    <h3>AI Design Assistant</h3>
+                    <p>Our intelligent AI helps you create optimized robot designs based on your requirements.</p>
+                </div>
+                <div class="feature-card gsap-animate slide-from-bottom">
+                    <div class="feature-icon">
+                        <img src="images/module.png" alt="Modular Robot Parts Icon" class="feature-img img-fluid">
+                    </div>
+                    <h3>Modular Components</h3>
+                    <p>Thousands of customizable parts to mix and match for your perfect robot.</p>
+                </div>
+                <div class="feature-card gsap-animate slide-from-bottom">
+                    <div class="feature-icon">
+                        <img src="images/cloud (1).png" alt="Cloud Rendering Icon" class="feature-img img-fluid">
+                    </div>
+                    <h3>Cloud Rendering</h3>
+                    <p>High-quality 3D renders of your designs without taxing your local machine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="design-preview">
+        <div class="container">
+            <h2 class="section-title gsap-animate slide-from-top">Design Studio Preview</h2>
+            <div class="preview-container">
+                <div class="preview-image gsap-animate slide-from-left">
+                    <img src="images/design.jpeg" alt="Design Studio Interface Preview" class="img-fluid">
+                    <div class="glowing-overlay"></div>
+                </div>
+                <div class="preview-content gsap-animate slide-from-right">
+                    <h3>Intuitive Design Interface</h3>
+                    <p>Our drag-and-drop interface makes robot design accessible to everyone, from beginners to experts.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Real-time 3D preview</li>
+                        <li><i class="fas fa-check-circle"></i> Performance simulations</li>
+                        <li><i class="fas fa-check-circle"></i> Cost estimation tools</li>
+                        <li><i class="fas fa-check-circle"></i> Shareable designs</li>
+                    </ul>
+                    <a href="trydemo.html" class="btn btn-primary">Try Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="robot-categories">
+        <div class="container">
+            <h2 class="section-title gsap-animate slide-from-top">Explore Robot Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card gsap-animate slide-from-bottom">
+                    <img src="images/industry 1.jpeg" alt="Industrial Robot" class="img-fluid">
+                    <h3>Industrial Robots</h3>
+                    <p>Robots for manufacturing, assembly, and heavy lifting.</p>
+                    <a href="industrial-robot.html" class="btn btn-link">View Designs</a>
+                </div>
+                <div class="category-card gsap-animate slide-from-bottom">
+                    <img src="images/service 1.jpeg" alt="Service Robot" class="img-fluid">
+                    <h3>Service Robots</h3>
+                    <p>Robots for domestic help, customer service, and healthcare.</p>
+                    <a href="services.html" class="btn btn-link">View Designs</a>
+                </div>
+                <div class="category-card gsap-animate slide-from-bottom">
+                    <img src="images/explore 1.jpeg" alt="Exploration Robot" class="img-fluid">
+                    <h3>Exploration Robots</h3>
+                    <p>Robots for space, underwater, and dangerous environment exploration.</p>
+                    <a href="explortion.html" class="btn btn-link">View Designs</a>
+                </div>
+                <div class="category-card gsap-animate slide-from-bottom">
+                    <img src="images/medical 1.jpeg" alt="Medical Robot" class="img-fluid">
+                    <h3>Medical Robots</h3>
+                    <p>Robots for surgery, diagnostics, and patient care.</p>
+                    <a href="medical.html" class="btn btn-link">View Designs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title gsap-animate slide-from-top">What Our Users Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card gsap-animate slide-from-bottom">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>Robo-Artisan helped me design my first functional robot prototype in just 2 weeks!</p>
+                    </div>
+                    <div class="author">
+                        <img src="images/women.jpeg" alt="Sarah J. profile picture" class="img-fluid author-img">
+                        <div class="author-info">
+                            <h4>Sarah J.</h4>
+                            <p>Robotics Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card gsap-animate slide-from-bottom">
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p>The AI suggestions saved us months of development time on our industrial automation project.</p>
+                    </div>
+                    <div class="author">
+                        <img src="images/men.jpeg" alt="Michael T. profile picture" class="img-fluid author-img">
+                        <div class="author-info">
+                            <h4>Michael T.</h4>
+                            <p>Engineering Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Robo-Artisan</h3>
+                <p>Creating the future of robotics with precision, reliability, and innovation. Our robots are designed to excel in various industries and applications.</p>
+                <div class="social-links">
+                        <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pk.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    
+                </ul>
+            </div>
+            <div class="footer-section">
+    <h3>Contact Us</h3>
+    <p>Email: <a href="mailto:info@robo-artisan.com">info@robo-artisan.com</a></p>
+    <p>Phone: <a href="tel:+2345559876543">+234 (555) 987-6543</a></p>
+    <p>Address: 32A, Lagos-Abeokuta Express Way, by Ile Epo Bus Stop, Abule Egba, Lagos, Nigeria</p>
+</div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Robo-Artisan. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Rest of your index.html content remains the same -->
+    <!-- ... -->
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            
+            if (!loggedInUser) {
+                // Redirect to login if not authenticated
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Display username
+            document.getElementById('userWelcome').textContent = `Welcome, ${loggedInUser.username}`;
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+    <!-- Your existing script.js reference -->
+    <script src="js/script.js"></script>
+</body>
+</html>

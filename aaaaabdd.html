@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robo-Artisan | Exploration Robots</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #6a0572;
+            --secondary-color: #8338ec;
+            --background-dark: #1a1a2e;
+            --text-light: #f4f4f4;
+            --accent-neon: #ff073a;
+            --card-background: #2b2b3f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--accent-neon);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background-color: #555;
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: #777;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1a1a2e, #2b2b3f);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            width: 100%;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--accent-neon);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            padding: 5px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: var(--accent-neon);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--card-background);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            padding: 10px 0;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: var(--text-light);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            white-space: nowrap;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .cart-icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            margin-left: 20px;
+            color: var(--text-light);
+        }
+
+        .cart-icon:hover {
+            color: var(--accent-neon);
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: var(--accent-neon);
+            color: var(--background-dark);
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .page-header {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .neon-text {
+            font-size: 3rem;
+            text-shadow: 0 0 5px #fff,
+                         0 0 10px #fff,
+                         0 0 15px var(--accent-neon),
+                         0 0 20px var(--accent-neon),
+                         0 0 25px var(--accent-neon),
+                         0 0 30px var(--accent-neon),
+                         0 0 35px var(--accent-neon);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Products Grid */
+        .category-section {
+            padding: 40px 0;
+        }
+
+        .category-header {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-header h2 i {
+            margin-right: 15px;
+            color: var(--accent-neon);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin: 0 0 10px;
+            color: var(--accent-neon);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            font-size: 0.9rem;
+            padding: 10px;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #111;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 5px;
+        }
+
+        .footer-section p, .footer-links {
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar Cart */
+        #cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background-color: var(--card-background);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            transition: right 0.4s ease-in-out;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 {
+            margin: 0;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        #cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #3b3b4f;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cart-item-image img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-neon);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 5px 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff5555;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            padding-top: 20px;
+            border-top: 2px solid var(--secondary-color);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-neon);
+            margin-top: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--accent-neon);
+            color: var(--background-dark);
+            font-weight: bold;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* Details Modal */
+        #details-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        #details-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            animation: fadeIn 0.4s ease-in-out;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .modal-details {
+            flex: 2;
+        }
+
+        .modal-name {
+            font-size: 2rem;
+            color: var(--accent-neon);
+            margin-top: 0;
+        }
+
+        .modal-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+            color: var(--text-light);
+        }
+
+        .modal-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 15px;
+        }
+
+        .specs-title {
+            margin-top: 25px;
+            border-bottom: 1px solid var(--secondary-color);
+            padding-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .specs-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .specs-list li {
+            margin-bottom: 5px;
+        }
+
+        .modal-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            padding: 12px;
+            min-width: 150px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1500;
+            display: none;
+            transition: opacity 0.4s ease-in-out;
+            opacity: 0;
+        }
+        
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 70%;
+            height: 100%;
+            background-color: var(--card-background);
+            z-index: 2500;
+            transition: left 0.4s ease-in-out;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            box-sizing: border-box;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .mobile-nav.active {
+            left: 0;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .close-mobile-nav {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .mobile-nav-links li {
+            margin-bottom: 20px;
+        }
+        
+        .mobile-nav-links a {
+            font-size: 1.2rem;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .mobile-nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-auth-buttons .btn {
+            width: 100%;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .navbar .container {
+                justify-content: flex-start;
+                gap: 20px;
+            }
+            
+            .logo {
+                flex-grow: 1;
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-section {
+                min-width: unset;
+                width: 100%;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            
+            .modal-image {
+                min-width: unset;
+            }
+
+            #cart-sidebar {
+                width: 90%;
+            }
+
+            .product-actions .btn {
+                width: 100%;
+            }
+
+        }
+        
+        @media (max-width: 480px) {
+            .logo a {
+                font-size: 1.2rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+
+            .product-card {
+                padding: 10px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a id="log-link" href="index.html">
+                    <i class="fas fa-robot"></i>
+                    <span>Robo-Artisan</span>
+                </a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="design-studio.html">Design Studio</a></li>
+                <li class="dropdown">
+                    <a href="categories.html" class="dropbtn">Categories <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="category-designs.html?category=industrial">Industrial Robots</a>
+                        <a href="category-designs.html?category=service">Service Robots</a>
+                        <a href="category-designs.html?category=exploration">Exploration Robots</a>
+                        <a href="category-designs.html?category=medical">Medical Robots</a>
+                    </div>
+                </li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about-us.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user-menu">
+               <span class="user-welcome" id="userWelcome"></span>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+            <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+        </div>
+         
+    </nav>
+       
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-robot"></i>
+                    <span>Robo-Artisan</span>
+                </a>
+            </div>
+            <button class="close-mobile-nav" id="close-mobile-nav">×</button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="design-studio.html">Design Studio</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about-us.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+      <div class="user-menu">
+               <span class="user-welcome" id="userWelcome"></span>
+                <button class="btn-logout" id="logoutBtn">Logout</button>
+            </div>
+             <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="neon-text">Exploration Robots</h1>
+            <p>Discover our cutting-edge exploration robots designed for extreme environments, from deep ocean trenches to distant planets</p>
+        </div>
+
+        <section class="category-section">
+            <div class="category-header">
+                <h2><i class="fas fa-binoculars"></i> Exploration & Discovery Solutions</h2>
+            </div>
+            <div class="products-grid" id="exploration-robots-grid">
+                </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Robo-Artisan</h3>
+                <p>Creating the future of robotics with precision, reliability, and innovation. Our robots are designed to excel in various industries and applications.</p>
+                <div class="social-links">
+                        <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://pk.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+                
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    
+                </ul>
+            </div>
+            <div class="footer-section">
+    <h3>Contact Us</h3>
+    <p>Email: <a href="mailto:info@robo-artisan.com">info@robo-artisan.com</a></p>
+    <p>Phone: <a href="tel:+2345559876543">+234 (555) 987-6543</a></p>
+    <p>Address: 32A, Lagos-Abeokuta Express Way, by Ile Epo Bus Stop, Abule Egba, Lagos, Nigeria</p>
+</div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Robo-Artisan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart">×</button>
+        </div>
+        <div id="cart-items-container">
+            </div>
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+            <span id="cart-shipping">$0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn btn-checkout">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Product Details</h2>
+                <button class="close-modal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <div id="modal-price" class="modal-price"></div>
+                    <p id="modal-description" class="modal-description"></p>
+                    <h3 class="specs-title">Specifications</h3>
+                    <ul id="modal-specs" class="specs-list">
+                        </ul>
+                    <div class="modal-actions">
+                        <button class="btn btn-add-cart" id="modal-add-cart">Add to Cart</button>
+                        <button class="btn btn-buy" id="modal-buy-now">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <script>
+        // Product data for exploration robots
+        const explorationRobots = [
+            {
+                id: 1,
+                name: "Deep Sea Explorer DSE-1000",
+                price: 49999.99,
+                image: "https://images.stockcake.com/public/6/f/3/6f31cde2-d437-4f59-b094-8d97052f6b82_medium/underwater-exploration-vehicle-stockcake.jpg",
+                description: "The Deep Sea Explorer DSE-1000 is designed for underwater exploration up to 1000m depth. Equipped with high-pressure resistance and advanced imaging systems.",
+                specs: {
+                    "Max Depth": "1000m",
+                    "Endurance": "48 hours",
+                    "Sensors": "Sonar, HD Cameras, Thermal",
+                    "Weight": "250kg",
+                    "Power": "Lithium-ion battery",
+                    "Special Features": "Sample collection, LED lighting"
+                }
+            },
+            {
+                id: 2,
+                name: "Lunar Rover X-7",
+                price: 89999.99,
+                image: "https://cdn.mos.cms.futurecdn.net/op6ReeQ7koJs76nCirDXAc.jpg",
+                description: "The Lunar Rover X-7 is designed for extraterrestrial exploration with extreme temperature tolerance and autonomous navigation capabilities.",
+                specs: {
+                    "Operating Temp": "-150°C to 120°C",
+                    "Endurance": "14 Earth days",
+                    "Sensors": "Spectrometer, Ground Penetrating Radar, HD Cameras",
+                    "Weight": "180kg",
+                    "Power": "Solar panels + backup battery",
+                    "Special Features": "Autonomous navigation, Sample analysis"
+                }
+            },
+            {
+                id: 3,
+                name: "Cave Explorer CE-45",
+                price: 34999.99,
+                image: "https://c02.purpledshub.com/uploads/sites/41/2021/10/fido-dark.width-1800-51b00e1.jpg?webp=1&w=1200",
+                description: "The Cave Explorer CE-45 is designed for mapping and exploring complex cave systems with advanced LiDAR and obstacle avoidance technology.",
+                specs: {
+                    "Mapping Range": "200m",
+                    "Endurance": "36 hours",
+                    "Sensors": "LiDAR, IMU, HD Cameras",
+                    "Weight": "45kg",
+                    "Power": "Lithium-polymer battery",
+                    "Special Features": "3D mapping, Autonomous return"
+                }
+            },
+            {
+                id: 4,
+                name: "Arctic Explorer AE-12",
+                price: 42999.99,
+                image: "https://img.freepik.com/free-photo/3d-fantasy-scene_23-2151127948.jpg?semt=ais_hybrid&w=740&q=80",
+                description: "The Arctic Explorer AE-12 is built for extreme cold environments with heated components and specialized traction systems for ice and snow.",
+                specs: {
+                    "Operating Temp": "-60°C to 0°C",
+                    "Endurance": "72 hours",
+                    "Sensors": "Thermal, Ice thickness, Weather station",
+                    "Weight": "120kg",
+                    "Power": "Diesel-electric hybrid",
+                    "Special Features": "Ice drilling, Sample storage"
+                }
+            },
+            {
+                id: 5,
+                name: "Desert Scout DS-8",
+                price: 31999.99,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB446pfxrasa4easzk9bxQ6B-ClI3OGLw35A&s",
+                description: "The Desert Scout DS-8 is designed for hot, sandy environments with enhanced cooling systems and sand-resistant components.",
+                specs: {
+                    "Operating Temp": "-10°C to 60°C",
+                    "Endurance": "48 hours",
+                    "Sensors": "Thermal, Ground penetrating radar, GPS",
+                    "Weight": "85kg",
+                    "Power": "Solar panels + battery",
+                    "Special Features": "Sand filtration, Autonomous operation"
+                }
+            },
+            {
+                id: 6,
+                name: "Volcano Explorer VX-200",
+                price: 75999.99,
+                image: "https://eu-images.contentstack.com/v3/assets/blt31d6b0704ba96e9d/blt0c007b42acd9d2a2/63abede937eb02500897ccd1/lander-rodin-and-rover.jpg",
+                description: "The Volcano Explorer VX-200 is built to withstand extreme heat and collect samples from active volcanic areas with specialized heat shielding.",
+                specs: {
+                    "Max Temp": "500°C",
+                    "Endurance": "24 hours",
+                    "Sensors": "Thermal, Gas analysis, Seismic",
+                    "Weight": "200kg",
+                    "Power": "High-temp battery system",
+                    "Special Features": "Sample collection, Real-time gas analysis"
+                }
+            },
+            {
+                id: 7,
+                name: "Forest Ranger FR-55",
+                price: 28999.99,
+                image: "https://www.yankodesign.com/images/design_news/2021/09/these-robot-rangers-are-designed-to-help-efficiently-restore-and-rehabilitate-forests/robot_druids_forest_restoration-8.jpg",
+                description: "The Forest Ranger FR-55 is designed for environmental monitoring and wildlife observation with silent operation and camouflage exterior.",
+                specs: {
+                    "Noise Level": "<20dB",
+                    "Endurance": "96 hours",
+                    "Sensors": "Night vision, Audio recording, Environmental sensors",
+                    "Weight": "55kg",
+                    "Power": "Solar + battery hybrid",
+                    "Special Features": "Stealth mode, Wildlife monitoring"
+                }
+            },
+            {
+                id: 8,
+                name: "Mars Rover MR-9000",
+                price: 129999.99,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZHcXFZl-wMOrEBnjf6FbVLH_a33fkwtM64Q&s",
+                description: "The Mars Rover MR-9000 is our flagship planetary exploration robot with advanced scientific instruments and long-range communication capabilities.",
+                specs: {
+                    "Communication": "Satellite relay",
+                    "Endurance": "1 Martian year",
+                    "Sensors": "Multispectral cameras, Laser spectrometer, Microscopic imager",
+                    "Weight": "900kg",
+                    "Power": "Radioisotope thermoelectric generator",
+                    "Special Features": "Sample analysis, Autonomous navigation"
+                }
+            },
+            {
+                id: 9,
+                name: "Underwater Archaeologist UA-33",
+                price: 56999.99,
+                image: "https://news.stanford.edu/__data/assets/image/0022/75217/Scubabot_banner.jpeg",
+                description: "The Underwater Archaeologist UA-33 is designed for delicate underwater excavation and artifact recovery with precise manipulator arms.",
+                specs: {
+                    "Max Depth": "300m",
+                    "Manipulators": "2x 7-axis precision arms",
+                    "Sensors": "HD cameras, Sonar, Metal detection",
+                    "Weight": "330kg",
+                    "Power": "Tether + battery backup",
+                    "Special Features": "Artifact recovery, Non-destructive sampling"
+                }
+            },
+           
+        ];
+
+        // Cart array to manage items
+        let cart = [];
+
+        // DOM Elements
+        const cartIcon = document.getElementById('cart-icon');
+        const cartCount = document.getElementById('cart-count');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCartBtn = document.querySelector('.close-cart');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const cartShipping = document.getElementById('cart-shipping');
+        const cartTotal = document.getElementById('cart-total');
+        const detailsModal = document.getElementById('details-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const modalImage = document.getElementById('modal-img');
+        const modalName = document.getElementById('modal-name');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDescription = document.getElementById('modal-description');
+        const modalSpecs = document.getElementById('modal-specs');
+        const modalAddCartBtn = document.getElementById('modal-add-cart');
+        const modalBuyNowBtn = document.getElementById('modal-buy-now');
+        const mobileMenuToggle = document.getElementById('mobile-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+        const closeMobileNav = document.getElementById('close-mobile-nav');
+        const overlay = document.querySelector('.overlay');
+        const explorationGrid = document.getElementById('exploration-robots-grid');
+
+        // Current product being viewed in modal
+        let currentProduct = null;
+
+        // Function to generate product cards
+        function generateProductCards() {
+            explorationRobots.forEach(robot => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.setAttribute('data-id', robot.id);
+                productCard.setAttribute('data-name', robot.name);
+                productCard.setAttribute('data-price', robot.price);
+                productCard.setAttribute('data-image', robot.image);
+                productCard.setAttribute('data-description', robot.description);
+                productCard.setAttribute('data-specs', JSON.stringify(robot.specs));
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${robot.image}" alt="${robot.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${robot.name}</h3>
+                        <p class="product-description">${robot.description.substring(0, 80)}...</p>
+                        <div class="product-price">$${robot.price.toLocaleString()}</div>
+                        <div class="product-actions">
+                            <button class="btn btn-add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                            <button class="btn btn-details"><i class="fas fa-info"></i> Details</button>
+                            <button class="btn btn-buy"><i class="fas fa-bolt"></i> Buy Now</button>
+                        </div>
+                    </div>
+                `;
+                
+                explorationGrid.appendChild(productCard);
+            });
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate product cards
+            generateProductCards();
+
+            // Add to Cart buttons
+            document.querySelectorAll('.btn-add-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    addToCart(productCard);
+                    openCart();
+                });
+            });
+
+            // Details buttons
+            document.querySelectorAll('.btn-details').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    openDetailsModal(productCard);
+                });
+            });
+
+            // Buy Now buttons
+            document.querySelectorAll('.btn-buy').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('.product-card');
+                    addToCart(productCard);
+                    openCart();
+                    alert('Proceeding to checkout!');
+                });
+            });
+
+            // Cart icon
+            cartIcon.addEventListener('click', openCart);
+
+            // Close cart button
+            closeCartBtn.addEventListener('click', closeCart);
+
+            // Close modal button
+            closeModalBtn.addEventListener('click', closeModal);
+
+            // Overlay click
+            overlay.addEventListener('click', () => {
+                closeCart();
+                closeModal();
+                closeMobileNavMenu();
+            });
+
+            // Modal Add to Cart button
+            modalAddCartBtn.addEventListener('click', () => {
+                if (currentProduct) {
+                    addToCart(currentProduct);
+                    openCart();
+                }
+            });
+
+            // Modal Buy Now button
+            modalBuyNowBtn.addEventListener('click', () => {
+                if (currentProduct) {
+                    addToCart(currentProduct);
+                    openCart();
+                    alert('Proceeding to checkout!');
+                }
+            });
+
+            // Mobile menu toggle
+            mobileMenuToggle.addEventListener('click', openMobileMenu);
+            
+            // Close mobile nav
+            closeMobileNav.addEventListener('click', closeMobileMenu);
+        });
+
+        // Function to add product to cart
+        function addToCart(productElement) {
+            const id = productElement.getAttribute('data-id');
+            const name = productElement.getAttribute('data-name');
+            const price = parseFloat(productElement.getAttribute('data-price'));
+            const image = productElement.getAttribute('data-image');
+
+            // Check if product already exists in cart
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id,
+                    name,
+                    price,
+                    image,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            renderCart();
+        }
+
+        // Function to update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Function to render cart items
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="empty-cart" style="text-align: center; padding: 2rem; color: var(--text-secondary);">Your cart is empty</p>';
+                updateCartTotals();
+                return;
+            }
+
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-item" data-id="${item.id}">×</button>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+
+            // Add event listeners for quantity buttons and remove buttons
+            document.querySelectorAll('.quantity-btn.decrease').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    updateQuantity(id, -1);
+                });
+            });
+
+            document.querySelectorAll('.quantity-btn.increase').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    updateQuantity(id, 1);
+                });
+            });
+
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    removeFromCart(id);
+                });
+            });
+
+            updateCartTotals();
+        }
+
+        // Function to update item quantity
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartCount();
+                    renderCart();
+                }
+            }
+        }
+
+        // Function to remove item from cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            renderCart();
+        }
+
+        // Function to update cart totals
+        function updateCartTotals() {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? 250.00 : 0; // Flat rate shipping
+            const total = subtotal + shipping;
+
+            cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+            cartShipping.textContent = `$${shipping.toFixed(2)}`;
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Function to open cart
+        function openCart() {
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close cart
+        function closeCart() {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Function to open details modal
+        function openDetailsModal(productElement) {
+            currentProduct = productElement;
+            
+            const name = productElement.getAttribute('data-name');
+            const price = productElement.getAttribute('data-price');
+            const image = productElement.getAttribute('data-image');
+            const description = productElement.getAttribute('data-description');
+            const specs = JSON.parse(productElement.getAttribute('data-specs'));
+
+            modalImage.src = image;
+            modalImage.alt = name;
+            modalName.textContent = name;
+            modalPrice.textContent = `$${parseFloat(price).toFixed(2)}`;
+            modalDescription.textContent = description;
+
+            // Clear previous specs
+            modalSpecs.innerHTML = '';
+
+            // Add new specs
+            for (const [key, value] of Object.entries(specs)) {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${key}:</strong> ${value}`;
+                modalSpecs.appendChild(li);
+            }
+
+            detailsModal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close modal
+        function closeModal() {
+            detailsModal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile Menu Functionality
+        function openMobileMenu() {
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            mobileMenuToggle.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            mobileMenuToggle.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close mobile nav when clicking on links
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+    </script>
+</body>
+</html>
